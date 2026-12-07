@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the course dissertation using the preferred citation below and consult REVIEW_NOTES.md."
+title: "Divergent Innovation in Aviation: Cargo Drone Development in the U.S. and China"
+authors:
+  - family-names: "Chen"
+    given-names: "Michael H."
+version: "V1.3 recovered archive"
+date-released: "2026-12-07"
+url: "https://github.com/Michaelhschen/research-portfolio/tree/main/projects/low-altitude-economy"
+preferred-citation:
+  type: report
+  title: "Divergent Innovation in Aviation: Cargo Drone Development in the U.S. and China"
+  authors:
+    - family-names: "Chen"
+      given-names: "Michael H."
+  year: 2025
+  month: 6
+  day: 20
+  notes: "Technology and Operations Management course dissertation. Recovered V1.3; archived 7 December 2026. See accompanying review notes."
+  url: "https://github.com/Michaelhschen/research-portfolio/tree/main/projects/low-altitude-economy"

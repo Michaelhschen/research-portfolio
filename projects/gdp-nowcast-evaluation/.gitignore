@@ -1,0 +1,5 @@
+*
+!/.gitignore
+!/README.md
+!/score.py
+!/synthetic_example.csv

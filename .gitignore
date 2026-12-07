@@ -1,0 +1,26 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Local Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Keep private working material outside the public portfolio
+private/
+raw_cache/
+provider_cache/
+
+# Legacy source workbooks require separate redistribution review
+projects/senior-honors-thesis/*.xlsx

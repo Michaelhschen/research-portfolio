@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/verify.py
+!/src/
+!/src/analyze.py
+!/figures/
+!/figures/labor-event-study.png
+!/data/
+!/data/exposure.csv
+!/data/labor.csv
+!/reference/
+!/reference/event_study.csv
+!/reference/specification_results.csv
+!/reference/wild_cluster_bootstrap.json

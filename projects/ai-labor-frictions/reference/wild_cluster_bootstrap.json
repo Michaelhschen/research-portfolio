@@ -1,0 +1,8 @@
+{
+  "method": "restricted Rademacher wild-cluster bootstrap-t; exhaustive all sign patterns; baseline unweighted",
+  "clusters": 9,
+  "sign_patterns": 512,
+  "observed_t": -0.7675827589544983,
+  "p_value": 0.41796875,
+  "caution": "Few-cluster sensitivity only, not reliable causal inference or a cure for leverage/pretrends."
+}
