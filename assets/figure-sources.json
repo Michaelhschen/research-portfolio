@@ -1,0 +1,61 @@
+{
+  "generated_from": "existing public summaries; no model refit",
+  "thesis": {
+    "source": "projects/senior-honors-thesis/Code Revisions/V2.1/results/archived/summary.csv",
+    "sha256": "ebfc72bc1779a64d188a23c9f030f1461871f7a3a5cd3686c8dc94a0b5fd843c",
+    "rows": [
+      {
+        "configuration": "reproduction_5pc",
+        "mode": "filtered",
+        "mapping": "legacy_heuristic",
+        "label": "Separately fitted models\nBaseline state labels",
+        "lagged_l1": 1.4275017146356404,
+        "nowcast_l1": 0.2761217553304011,
+        "reduction_percent": 80.65699308803428
+      },
+      {
+        "configuration": "reproduction_5pc",
+        "mode": "filtered",
+        "mapping": "economic_profile_descriptive",
+        "label": "Separately fitted models\nEconomic-profile matching",
+        "lagged_l1": 0.6700024161819439,
+        "nowcast_l1": 0.2761217553304011,
+        "reduction_percent": 58.78794633250721
+      },
+      {
+        "configuration": "common_classifier",
+        "mode": "filtered",
+        "mapping": "shared_FI_state_coordinates",
+        "label": "One common classifier\nShared state coordinates",
+        "lagged_l1": 0.3170554158452097,
+        "nowcast_l1": 0.2730231898551359,
+        "reduction_percent": 13.887864325765326
+      }
+    ]
+  },
+  "gdp": {
+    "source": "projects/gdp-nowcast-evaluation/README.md",
+    "sha256": "8523f632178e64cb8bb3f347a80f4564291ba209e727523dfe4ff6ef6968d4c8",
+    "rows": [
+      {
+        "business_days": 20,
+        "quarters": 29,
+        "research_mae": 1.276,
+        "gdpnow_mae": 1.396
+      },
+      {
+        "business_days": 10,
+        "quarters": 29,
+        "research_mae": 1.262,
+        "gdpnow_mae": 1.168
+      },
+      {
+        "business_days": 1,
+        "quarters": 29,
+        "research_mae": 0.993,
+        "gdpnow_mae": 1.165
+      }
+    ],
+    "target": "BEA third estimate"
+  }
+}

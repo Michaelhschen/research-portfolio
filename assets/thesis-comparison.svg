@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="777.6pt" height="403.2pt" viewBox="0 0 777.6 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Portfolio aggregate-result renderer</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 777.6 403.2 
+L 777.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 272.16 310.464 
+L 738.72 310.464 
+L 738.72 96.768 
+L 272.16 96.768 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 272.16 310.464 
+L 272.16 96.768 
+" clip-path="url(#p890b751a67)" style="fill: none; stroke: #e4eaf0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f6474" x="272.16" y="328.582125" transform="rotate(-0 272.16 328.582125)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 365.472 310.464 
+L 365.472 96.768 
+" clip-path="url(#p890b751a67)" style="fill: none; stroke: #e4eaf0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f6474" x="365.472" y="328.582125" transform="rotate(-0 365.472 328.582125)">20%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 458.784 310.464 
+L 458.784 96.768 
+" clip-path="url(#p890b751a67)" style="fill: none; stroke: #e4eaf0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f6474" x="458.784" y="328.582125" transform="rotate(-0 458.784 328.582125)">40%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 552.096 310.464 
+L 552.096 96.768 
+" clip-path="url(#p890b751a67)" style="fill: none; stroke: #e4eaf0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f6474" x="552.096" y="328.582125" transform="rotate(-0 552.096 328.582125)">60%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 645.408 310.464 
+L 645.408 96.768 
+" clip-path="url(#p890b751a67)" style="fill: none; stroke: #e4eaf0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f6474" x="645.408" y="328.582125" transform="rotate(-0 645.408 328.582125)">80%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 738.72 310.464 
+L 738.72 96.768 
+" clip-path="url(#p890b751a67)" style="fill: none; stroke: #e4eaf0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4f6474" x="738.72" y="328.582125" transform="rotate(-0 738.72 328.582125)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172d40" transform="translate(115.160625 123.716734)">Separately fitted models</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172d40" transform="translate(138.9825 137.154109)">Baseline state labels</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172d40" transform="translate(115.160625 202.368187)">Separately fitted models</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172d40" transform="translate(102.519375 215.805562)">Economic-profile matching</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172d40" transform="translate(125.835 281.019641)">One common classifier</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172d40" transform="translate(112.636875 294.457016)">Shared state coordinates</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 272.16 143.447638 
+L 648.473267 143.447638 
+L 648.473267 106.481455 
+L 272.16 106.481455 
+z
+" clip-path="url(#p890b751a67)" style="fill: #215a7d"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 272.16 222.099092 
+L 546.441042 222.099092 
+L 546.441042 185.132908 
+L 272.16 185.132908 
+z
+" clip-path="url(#p890b751a67)" style="fill: #5788a4"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 272.16 300.750545 
+L 336.95522 300.750545 
+L 336.95522 263.784362 
+L 272.16 263.784362 
+z
+" clip-path="url(#p890b751a67)" style="fill: #172d40"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d40" x="656.871347" y="128.827671" transform="rotate(-0 656.871347 128.827671)">80.66%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d40" x="554.839122" y="207.479125" transform="rotate(-0 554.839122 207.479125)">58.79%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d40" x="345.3533" y="286.130579" transform="rotate(-0 345.3533 286.130579)">13.89%</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d40" x="31.104" y="38.629031" transform="rotate(-0 31.104 38.629031)">Regime agreement depends on comparison design</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f6474" x="31.104" y="54.432" transform="rotate(-0 31.104 54.432)">Reduction in mean L1 disagreement after adding public nowcasts</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f6474" x="31.104" y="354.816" transform="rotate(-0 31.104 354.816)">Filtered probabilities; full-sample fits; May 2014–September 2025 (137 months).</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4f6474" x="31.104" y="374.1696" transform="rotate(-0 31.104 374.1696)">State matching and model fitting differ across designs. These are retrospective agreement diagnostics.</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #687d8c" x="31.104" y="393.12" transform="rotate(-0 31.104 393.12)">Source: code release V2.1, archived/summary.csv; current working paper V2.3, Table 2.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p890b751a67">
+   <rect x="272.16" y="96.768" width="466.56" height="213.696"/>
+  </clipPath>
+ </defs>
+</svg>

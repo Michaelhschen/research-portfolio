@@ -6,6 +6,8 @@ How much error remained in a U.S. GDP forecast one business day before the advan
 
 ## Historical results
 
+![Mean absolute GDP forecast error at matched historical horizons](../../assets/gdp-forecast-errors.png)
+
 The sample spans 2014Q3 through 2021Q3. There are 29 quarters and three forecast checkpoints per quarter. Growth is measured at an annualized quarter-over-quarter rate. Mean absolute error (MAE) is the average absolute difference between a forecast and the eventual outcome, in percentage points.
 
 | Business days before advance GDP | Matched issues | Research nowcast MAE | GDPNow MAE |

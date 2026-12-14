@@ -2,11 +2,19 @@
 
 This repository contains the code for Michael H. Chen’s *Real-Time Macroeconomic
 Regime Detection: Assessing the Role of GDP and Inflation Nowcasting* (working
-paper V2.2, November 13, 2026). The accompanying code release is V2.1.
+paper V2.3, November 19, 2026). The accompanying code release is V2.1.
+
+The original deposited-thesis title and the current working-paper title are
+recorded separately in the [version and result definitions](../../docs/RESULTS_AND_VERSIONS.md).
+The V2.1 code-release record retains its earlier working title and historical
+manifest. Updating this page does not represent a new model fit.
+
+![Retrospective disagreement reductions by comparison design](../../assets/thesis-comparison.png)
 
 Across 137 months of U.S. data, adding public GDP and inflation nowcasts reduced
 average disagreement with the revised-data model’s regime probabilities by
-**80.7%** when each dataset was allowed to learn its own four regimes. Using
+**80.7%** for filtered probabilities when each dataset was allowed to learn its
+own four regimes under the baseline state labels. Using
 one fixed model across all datasets, the reduction was **13.9%**. Both comparisons
 used the full historical sample. Under the study’s baseline rule, the nowcast
 model missed both months of the 2020 recession (March and April).

@@ -1,5 +1,15 @@
 # Version and review notes
 
+## Current version: 14 December 2026
+
+A [separately dated corrected research copy](paper/Chen_Divergent_Innovation_in_Aviation_2025_Corrected_2026-12-14.pdf) now addresses selected findings below. See [CORRECTIONS_2026-12-14.md](CORRECTIONS_2026-12-14.md) for exact changes, additional dated evidence, unresolved claims and verification. The original recovered PDF remains unchanged.
+
+The rest of this file is the **historical review of the archive**, prepared on 7 December 2026. Statements below about an uncorrected export refer to that archive, not to the later corrected derivative. The later review identifies a dated report of USD 30 million in total project investment; the claim that local government supplied the funding remains unresolved.
+
+---
+
+## Archive review
+
 **Archive prepared: 7 December 2026**
 
 ## Source and version

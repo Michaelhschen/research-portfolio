@@ -1,0 +1,52 @@
+{
+  "title": "Bridging the Fiscal Gap",
+  "work_type": "Team-authored 2026 policy presentation",
+  "documented_role": {
+    "name": "Michael H. Chen",
+    "role": "Founder and team lead"
+  },
+  "source_file_name": "Team 634 Fiscal Challenge 2026 Slides.pptx",
+  "source_sha256": "f52922ec4a7da49e10f2f433a220100fe32c481144714bda14d6df2b286db014",
+  "original_slide_count": 27,
+  "hidden_original_slides": [
+    4
+  ],
+  "standard_pdf_export_page_count": 26,
+  "excerpt_prepared": "2026-12-14",
+  "excerpt_pages": 5,
+  "selection": [
+    {
+      "original_slide": 2,
+      "exported_pdf_page": 2,
+      "title": "Current and Future GDP/Debt",
+      "excerpt_page": 2
+    },
+    {
+      "original_slide": 5,
+      "exported_pdf_page": 4,
+      "title": "Three Mandates",
+      "excerpt_page": 3
+    },
+    {
+      "original_slide": 15,
+      "exported_pdf_page": 14,
+      "title": "Social Security Tax",
+      "excerpt_page": 4
+    },
+    {
+      "original_slide": 19,
+      "exported_pdf_page": 18,
+      "title": "Targeted Legal Immigration Reform",
+      "excerpt_page": 5
+    }
+  ],
+  "transformations": [
+    "Added a factual attribution and selection cover.",
+    "Extracted four visible source slides without changes to slide text or figures.",
+    "Omitted speaker notes and unselected slides.",
+    "Added PDF navigation bookmarks and team-authorship metadata."
+  ],
+  "evidence_status": "Projected policy effects and voter-support ratings are retained from the team presentation. They have not been recalculated or independently validated as part of this excerpt. The complete underlying policy-scoring workbook was not supplied with the presentation.",
+  "excerpt_file": "paper/Fiscal_Challenge_2026_Selected_Slides.pdf",
+  "excerpt_sha256": "ad21dddca2b77fe0ba5e7a905ab4cdad5f90e378251a879847f7a76c7b8b081b"
+}
