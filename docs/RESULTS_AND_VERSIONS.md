@@ -1,6 +1,6 @@
 # Research versions and result definitions
 
-Record checked against the released result tables and the current working paper on **14 December 2026**. This documentation update does not represent a new model fit or a new validation exercise.
+The 14 December 2026 record compares the working paper with the released tables. The [15 December update](#presentation-revisions) explains what changed between the April talk and the revised presentation.
 
 ## Manuscript and code versions
 
@@ -8,8 +8,28 @@ Record checked against the released result tables and the current working paper 
 | --- | --- |
 | Current working paper | Michael H. Chen, *Real-Time Macroeconomic Regime Detection: Assessing the Role of GDP and Inflation Nowcasting*, V2.3, 19 November 2026. |
 | Original honors-thesis citation | *Real-Time Macroeconomic Regime Detection: The Role of GDP and Inflation Nowcasting in Closing the Information Gap*. The deposited-thesis title and the revised working-paper title identify different stages of the same research. |
+| Senior thesis presentation | [December 2026 revision](../projects/senior-honors-thesis/presentation/Michael_Chen_Thesis_Presentation.pdf) of the 29 April 2026 talk. The slides keep the original thesis title and use working paper V2.3. |
 | Current public code release | [V2.1](../projects/senior-honors-thesis/Code%20Revisions/V2.1/). The existing release records an earlier working title, *Public Nowcasts and Macroeconomic Regime Classification: A Retrospective Assessment*. Its files and release manifest retain their historical contents. |
 | Current manuscript excerpt | Ten content pages drawn from V2.3, with a separate two-page bibliography option. The excerpt is supplied separately from this code collection. |
+
+## Presentation revisions
+
+[**Senior Honours Thesis presentation, revised 15 December 2026 (PDF)**](../projects/senior-honors-thesis/presentation/Michael_Chen_Thesis_Presentation.pdf)
+
+The title slide keeps the original presentation date of **29 April 2026** and marks the December update. I condensed the presentation from 29 to 14 slides and revised the interpretation using working paper V2.3. The table records what the April slides reported, including results that no longer lead the presentation. Page numbers count the cover as page 1.
+
+| Question | April presentation | December revision |
+| --- | --- | --- |
+| How much did the information gap narrow? | Page 15 reported **82.9%** (82.93% before rounding to one decimal). This used smoothed probabilities, which can draw on later months. | Page 7 leads with **80.66%** using filtered probabilities. Filtering updates the estimate with observations through the month in question. The model parameters still use the full sample. |
+| How much depends on the model? | The headline compared separately fitted four-state models under the original state labels. | Pages 5–9 show **58.79%** when matching states by economic profiles and **13.89%** with one fixed classifier. With two or three states, nowcasts increase disagreement under profile matching. |
+| Did the result hold over the final year? | Page 17 reported **71.7%** (71.71%) and a closer match in **10 of 12 months**, against a smoothed reference. | Page 10 reports both benchmarks. The same candidate probabilities give **76.27%** and a closer match in **11 of 12 months** against a filtered reference. Only the reference changed. Neither comparison includes a recession month. |
+| Did the model detect the downturn? | Page 19 emphasized an **80%** decline in false alarms, from 10 to 2 using smoothed probabilities. It did not explicitly state that the model missed both recession months. | Pages 11–12 show **11 versus 2** false alarms using filtered probabilities. The lagged model detected March and April 2020. The model with nowcasts missed both and signaled contraction in May and June. It missed both months under smoothing as well. |
+
+**Why I narrowed the conclusion.** In April I took closer agreement with the revised-data model as evidence of better real-time classification. Even the revised-data benchmark missed one of the two recession months. Also, shifting revised data to approximate publication delays does not recover the releases available at each historical date. The results support closer agreement in the four-state comparisons. They leave real-time accuracy, turning-point forecasts and portfolio returns unresolved.
+
+The [baseline comparisons](../projects/senior-honors-thesis/Code%20Revisions/V2.1/results/archived/summary.csv), [state-count tests](../projects/senior-honors-thesis/Code%20Revisions/V2.1/results/v21/state_count_comparison.csv) and [recession scores](../projects/senior-honors-thesis/Code%20Revisions/V2.1/results/archived/external_metrics.csv) come from the existing release. The [holdout comparison](#twelve-month-holdout-diagnostic) follows V2.3, Section 5.5 and Appendix C.5. This update did not refit the models.
+
+[Return to the senior thesis](../projects/senior-honors-thesis/)
 
 ## Thesis result definitions
 
@@ -24,7 +44,7 @@ The [released aggregate source table](../projects/senior-honors-thesis/Code%20Re
 | Filtered probabilities; one common revised-data classifier | 0.317055 | 0.273023 | 13.89% | Table 2 |
 | Smoothed probabilities; separately fitted models; baseline state labels | 1.395371 | 0.238166 | 82.93% | Appendix Tables C2–C3 |
 
-The 82.93% and 80.66% figures use different probability definitions. The 80.66% and 13.89% figures use different model-comparison designs. They must not be described as interchangeable estimates.
+The change from 82.93% to 80.66% comes from filtering instead of smoothing. The change from 80.66% to 13.89% comes from applying the same fitted model across datasets. In the latter comparison, the lagged model starts much closer to the reference, so the percentage reductions have different denominators.
 
 All four entries above use full-sample estimation. Forward filtering conditions on fitted quantities; it does not eliminate revised-data inputs, full-sample estimation, or retrospective matching. Simpler state specifications can reverse the economic-profile comparison. The study does not establish historical real-time classification accuracy, future regime-transition forecasting, or investment performance.
 
@@ -35,7 +55,7 @@ The current paper's holdout is October 2024–September 2025. Section 5.5 and Ap
 | Reference path | Reported reduction in L1 disagreement | Interpretation |
 | --- | ---: | --- |
 | Full-sample **filtered** revised-data reference | 76.27% | Current main-text diagnostic; the nowcast candidate is closer in 11 of 12 months. |
-| Full-sample **smoothed** revised-data reference | 71.71% | Alternative reference in Appendix C.5. |
+| Full-sample **smoothed** revised-data reference | 71.71% | The nowcast candidate is closer in 10 of 12 months, as reported in April. |
 
 These diagnostics retain a retrospective full-sample reference and other information-set limitations. They are not a fully vintage-correct real-time forecasting test. The public release does not include the private inputs needed to recreate the historical probability paths from a clean clone.
 

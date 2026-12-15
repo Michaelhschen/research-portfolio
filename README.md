@@ -6,7 +6,7 @@ My research asks how information changes economic inference and when better infe
 
 | Project | Research question or objective | Materials |
 | --- | --- | --- |
-| **Macroeconomic regime detection** | How does adding timely GDP and inflation information change inferred economic regimes? | [Research and code](projects/senior-honors-thesis/) · [Result definitions and versions](docs/RESULTS_AND_VERSIONS.md). Working paper V2.3; code release V2.1. |
+| **Macroeconomic regime detection** | Can GDP and inflation nowcasts help identify the current state of the U.S. economy? | [Revised thesis presentation (PDF, 14 slides)](projects/senior-honors-thesis/presentation/Michael_Chen_Thesis_Presentation.pdf) · [Thesis and code](projects/senior-honors-thesis/) · [What changed since April](docs/RESULTS_AND_VERSIONS.md#presentation-revisions) |
 | **U.S. GDP nowcast evaluation** | How does a research nowcast compare with GDPNow at matched historical forecast dates? | [Evaluation, results, and scoring example](projects/gdp-nowcast-evaluation/). Historical comparison; the public scoring example uses synthetic data. |
 | **Cargo-drone innovation in China and the U.S./Europe** | How do certification, financing, and technological choices shape commercialization? | [Course dissertation, dated corrections, and sources](projects/low-altitude-economy/). Qualitative comparative study. |
 | **Fiscal Challenge** | How can a policy package balance fiscal prudence, GDP growth, and voter support? | [Selected team presentation](projects/fiscal-challenge/). Historical 2026 policy proposals and assumptions. |
@@ -16,11 +16,15 @@ My research asks how information changes economic inference and when better infe
 
 ### Regime detection
 
-The thesis combines dimension reduction with latent-state models to compare lagged, nowcast-augmented, and revised-data information. The public research repository distinguishes comparisons in which each information set learns its own regimes from comparisons using one fixed classifier. It documents specification sensitivity and the limits of the retrospective design.
+In my senior thesis at Tufts, I asked whether public nowcasts could help identify a slowdown before official data arrived. Over 137 months, the four-state model with nowcasts came closer on average to a model using revised data. Yet it missed both months of the 2020 recession and first signaled contraction in May.
 
-![Retrospective reductions in filtered regime-probability disagreement under three comparison designs](assets/thesis-comparison.png)
+**[Read the December 2026 presentation](projects/senior-honors-thesis/presentation/Michael_Chen_Thesis_Presentation.pdf)** · [Compare the April and December results](docs/RESULTS_AND_VERSIONS.md#presentation-revisions)
 
-The figure uses the released aggregate results, with the design and reference kept explicit. All three comparisons use full-sample fitting. Forward filtering alone does not establish a historical real-time, out-of-sample evaluation. [Source table](projects/senior-honors-thesis/Code%20Revisions/V2.1/results/archived/summary.csv) · [Definitions](docs/RESULTS_AND_VERSIONS.md#thesis-result-definitions).
+The April talk highlighted an 82.9% reduction in disagreement using probabilities that incorporate later observations. The revised slides lead with **80.66%** using probabilities that update through each month. The reduction falls to **13.89%** when all datasets use one fixed model. These figures measure agreement with a model fitted to revised data. All three comparisons below use full-sample estimates.
+
+![Reduction in disagreement with the revised-data model by comparison design](assets/thesis-comparison.png)
+
+[Thesis methods and limitations](projects/senior-honors-thesis/) · [Source table](projects/senior-honors-thesis/Code%20Revisions/V2.1/results/archived/summary.csv) · [Result definitions](docs/RESULTS_AND_VERSIONS.md#thesis-result-definitions)
 
 ### GDP forecast evaluation
 
@@ -47,4 +51,4 @@ The [version and results record](docs/RESULTS_AND_VERSIONS.md) distinguishes com
 
 The public collection excludes the private nowcasting engine and private strategy implementation. [Figure sources and regeneration](scripts/README.md) · [Release checks](SECURITY.md) · [Consolidation record](MIGRATION.md).
 
-**Index updated: 14 December 2026.**
+**Index updated 15 December 2026.**
