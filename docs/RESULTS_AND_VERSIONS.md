@@ -78,6 +78,10 @@ The [completed allocation experiment](../projects/hmm-portfolio-allocation/) was
 
 The [results table](../projects/hmm-portfolio-allocation/summary.csv) covers 82 first-close-to-first-close intervals from 2 January 2020 to 2 November 2026. Net annualized returns were 8.94% for monthly 60/40, 9.69% for the original broad 60/35/5 control, 10.63% for fixed styles and 10.62% for both HMM tilts. The HMM minus fixed difference was −1.66 basis points using unrounded CAGRs. [Methods](../projects/hmm-portfolio-allocation/METHODS.md) describe the signal dates, cost model, historical data limitations and public reproduction boundary.
 
+## Market-price HMM and stock/bond switching
+
+The [second study](../projects/hmm-portfolio-allocation/) used a two-state market-price model from January 2013 through October 2026. The archived full switches earned 7.89% with SPY/IEF and 6.56% with SPY/TLT. On 15 December 2026, the matched monthly 60/40 controls were added and checked against the same trade calendar and costs. They earned 9.32% and 9.03%, respectively. [Six-policy results](../projects/hmm-portfolio-allocation/market_summary.csv) include the original hindsight exposure controls. The separate [macro stock and bond check](../projects/hmm-portfolio-allocation/METHODS.md#other-checks-on-the-macro-model) uses a different model and calendar.
+
 ## Other projects
 
 - [Cargo-drone study](../projects/low-altitude-economy/): recovered course manuscript and a separately dated factual correction. Qualitative comparative interpretation; technical approval, planned specifications, company statements, and realized commercial outcomes are distinguished.

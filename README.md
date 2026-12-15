@@ -7,7 +7,7 @@ My research asks how information changes economic inference and when better infe
 | Project | Research question or objective | Materials |
 | --- | --- | --- |
 | **Macroeconomic regime detection** | Can GDP and inflation nowcasts help identify the current state of the U.S. economy? | [Revised thesis presentation (PDF, 14 slides)](projects/senior-honors-thesis/presentation/Michael_Chen_Thesis_Presentation.pdf) · [Thesis and code](projects/senior-honors-thesis/) · [What changed since April](docs/RESULTS_AND_VERSIONS.md#presentation-revisions) |
-| **HMM portfolio allocation** | Did monthly regime forecasts improve returns over a fixed mix of the same investments? | [Backtest, figures and evaluation code](projects/hmm-portfolio-allocation/). The fixed mix finished slightly ahead over 82 months. |
+| **HMM portfolio allocation** | Did forecasts improve a dividend, value and momentum mix or a stock/bond portfolio? | [Two experiments, results and Python examples](projects/hmm-portfolio-allocation/). Both full switches trailed monthly 60/40. |
 | **U.S. GDP nowcast evaluation** | How does a research nowcast compare with GDPNow at matched historical forecast dates? | [Evaluation, results, and scoring example](projects/gdp-nowcast-evaluation/). Historical comparison; the public scoring example uses synthetic data. |
 | **Cargo-drone innovation in China and the U.S./Europe** | How do certification, financing, and technological choices shape commercialization? | [Course dissertation, dated corrections, and sources](projects/low-altitude-economy/). Qualitative comparative study. |
 | **Fiscal Challenge** | How can a policy package balance fiscal prudence, GDP growth, and voter support? | [Selected team presentation](projects/fiscal-challenge/). Historical 2026 policy proposals and assumptions. |
@@ -29,7 +29,26 @@ The April talk highlighted an 82.9% reduction in disagreement using probabilitie
 
 ### From regime forecasts to portfolio allocation
 
-In a [U.S. portfolio experiment](projects/hmm-portfolio-allocation/), the HMM strategy earned 10.62% annualized after modeled trading costs, compared with 8.94% for a monthly 60/40. A fixed allocation to the same dividend, value, momentum, bond and gold investments earned **10.63%**. The choice of investments accounted for the advantage over 60/40. Over the 82 holding months from January 2020 through October 2026, the HMM trailed the fixed mix by 1.66 basis points a year using unrounded returns.
+I [tested two allocation decisions](projects/hmm-portfolio-allocation/). In 2020–2026, a fixed mix of dividend, value, momentum, bonds and gold returned **10.63%** annualized, slightly ahead of the macro HMM's **10.62%**. In a separate 2013–2026 market study, switching entirely between stocks and intermediate Treasuries earned **7.89%** versus **9.32%** for a fixed 60/40 in the same ETFs. Both comparisons include modeled trading costs.
+
+<details>
+<summary>Python examples for fixed allocations and a full switch</summary>
+
+```python
+from allocations import style_weights, stock_bond, switch
+
+# Dividend, value, momentum, bonds and gold
+styles = style_weights(equity=0.60, gold=0.05, momentum_share=1/3)
+
+# Choose a target at each monthly rebalance
+balanced = stock_bond(0.60)   # 60% stocks and 40% bonds
+favorable = switch(True)      # all stocks
+stressed = switch(False)      # all bonds
+```
+
+Run these examples from the [allocation project](projects/hmm-portfolio-allocation/). The [accounting code](projects/hmm-portfolio-allocation/allocations.py) accepts supplied signals and includes trading costs. The [study notes](projects/hmm-portfolio-allocation/METHODS.md) explain how the historical controls were constructed.
+
+</details>
 
 ### GDP forecast evaluation
 

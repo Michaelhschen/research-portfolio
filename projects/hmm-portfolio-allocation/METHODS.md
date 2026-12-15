@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Portfolio home](../../README.md)
 
-## Which experiment?
+## Study 1 · Macro forecasts and equity styles
 
 The source is the frozen December 2019 fit in the U.S. thesis HMM correlations and allocation study. The workbook's *All backtests* sheet identifies the window as `2019 fit, forward`. The tested strategy is `Both tilts`. The controls are `Static style mix` and `Static broad market`. The latter holds 5% gold. The subsequent comparison added a conventional monthly 60/40 using the same prices, dates and portfolio costs.
 
@@ -31,16 +31,44 @@ For this release I reran the frozen fit, reconciled the forecasts, target weight
 - The macro panel through September 2025 can contain revisions. The final twelve signals use dated releases and archived nowcasts from October 2025 through September 2026. A fixed estimation cutoff alone cannot establish what an investor knew at every historical date.
 - Private forecasting and trading code, fitted parameters, holdings, signal histories, security-level inputs and vendor series remain excluded under the [release checklist](../../SECURITY.md). The published code evaluates portfolio outcomes. It cannot regenerate the historical strategies from scratch.
 
+## Other checks on the macro model
+
+The original five-investment comparison changed the asset mix and the equity styles together. Holding stocks, bonds and gold at 60/35/5 while adjusting **only** the equity styles returned 10.62% annualized versus 10.63% for fixed styles. In the separate equity-only comparison, equal thirds in dividend, value and momentum returned 15.69% versus 15.66% when the model adjusted momentum's share.
+
+The archive also tested the same frozen macro forecasts on VTI and BND alone. This was a **partial** shift in stock exposure. Equity targets ranged from 68.75% to 77.81%. The most likely state was recovery in 70 months and expansion in 12. A hypothetical rule that held stocks in either of these states and bonds otherwise would have stayed entirely in stocks.
+
+| Separate VTI/BND test | Annualized return | Max drawdown |
+| --- | ---: | ---: |
+| Fixed 60/40 | 9.06% | −22.31% |
+| HMM stock and bond weights | 11.27% | −28.08% |
+| Fixed at the HMM's average targets (76.42% stocks) | 11.25% | −27.63% |
+
+The first two rows reproduce the archived policy comparison. I added the last row as a hindsight check. Most of the apparent gain over 60/40 came from higher average stock exposure. The HMM's advantage over the matched mix was only 1.72 basis points a year. This separate test starts at 60/40 on 31 December 2019 and ends at the 30 October 2026 close. It rebalances at the month's first close and deducts 5 basis points on pre-cost dollar changes. These endpoint and cost conventions explain why its 60/40 differs from the first-close-to-first-close series above.
+
+## Study 2 · Full switches between stocks and Treasuries
+
+This is the separate December 2026 U.S. market-price pilot. I reconstructed the forecasts from the underlying SPY history and compared all 166 decisions with the stored signal file. The [allocation examples](allocations.py) reproduced the archived switches and matched controls on all 3,479 sessions. The two monthly 60/40 portfolios are new controls calculated with the original simulation and checked independently with the public accounting code.
+
+- **Estimation.** Monthly observations start in April 2007. The first fit ends in November 2012. Before each January holding month, the two-state Gaussian HMM and feature scaling were refitted using data through November. The December observation then updated the filter. Within the year the filter updated monthly. Inputs were SPY monthly total return and the log of annualized realized volatility from daily returns.
+- **Decisions.** The lower-volatility state was favorable. A projected next-month probability of at least one half placed the entire portfolio in SPY. Otherwise it held the chosen Treasury ETF. There were 22 switches after entry. The two alternative bond funds were IEF (7–10 years) and TLT (20+ years).
+- **Execution.** Signals at the last monthly close traded at the next session's open. The sample runs from the 2 January 2013 open to the 30 October 2026 close. Portfolios paid 10 basis points on each dollar bought or sold, including the initial purchase. Fractional shares drifted between rebalances. Distributions were reinvested at the ex-date open. There was no forced liquidation at the end. Taxes and additional market impact were excluded.
+- **Controls.** Each pair has a monthly 60/40 control and a hindsight control with 122/166 in stocks and 44/166 in bonds. The latter isolates average target exposure but requires knowing the future state count. The model forecasts a volatility state, which need not predict the sign of the next return.
+- **Measurement.** Compound the net returns in [market_years.csv](market_years.csv), including January–October only in 2026. Annualize using inclusive elapsed calendar days divided by 365.2425. The [summary](market_summary.csv) reports maximum drawdowns from daily closes including initial capital. The aggregated file cannot reconstruct intrayear peaks or troughs.
+
 ## Run the public checks
 
 From this directory with Python 3.10 or newer and NumPy installed, run the following commands. The plotting option also requires Matplotlib.
 
 ```sh
+python allocations.py
+python market.py
 python evaluate.py
 python evaluate.py --plot
 python -m unittest
 ```
 
-[Monthly returns](monthly.csv) are net decimal returns indexed by entry and exit dates. The columns `balanced`, `broad_gold`, `fixed` and `hmm` follow the table order on the [project page](README.md). [evaluate.py](evaluate.py) checks terminal values and CAGRs against [summary.csv](summary.csv), computes paired differences and the block interval, and optionally calls [figures.py](figures.py) to regenerate [both chart panels](comparison.png). The daily drawdowns are archived results and cannot be recovered from monthly returns.
+`allocations.py` runs two invented examples. For the market test, [market.py](market.py) checks annualized returns and terminal values for all six portfolios. The [additional tests](test_allocations.py) cover the fixed weights, a complete switch with two trading charges, drift and the historical market scorecard.
+
+For the macro test, [monthly returns](monthly.csv) are net decimal returns indexed by entry and exit dates. The columns `balanced`, `broad_gold`, `fixed` and `hmm` follow the table order on the [project page](README.md). [evaluate.py](evaluate.py) checks terminal values and CAGRs against [summary.csv](summary.csv), computes paired differences and the block interval, and optionally calls [figures.py](figures.py) to regenerate [both chart panels](comparison.png). The daily drawdowns are archived results and cannot be recovered from monthly returns.
 
 To check the 60/40 independently, run `python benchmark.py adjusted.csv`. Supply your own complete common-session file with columns `date,VTI,BND`, ISO dates and positive distribution-adjusted closes from December 2019 through 2 November 2026. [benchmark.py](benchmark.py) reports the largest absolute monthly discrepancy and the daily drawdown. Data revisions can change the comparison. The [unit tests](test_analysis.py) use invented prices for the fee and drift checks.

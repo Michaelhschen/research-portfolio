@@ -1,34 +1,74 @@
-# Did macroeconomic regime forecasts improve portfolio allocation?
+# Did changing the portfolio weights improve returns?
 
-**Michael H. Chen** · Completed U.S. historical simulation · 82 monthly holding periods
+**Michael H. Chen** · U.S. historical simulations · [Methods and data](METHODS.md) · [Python examples](allocations.py)
 
-My [honors thesis](../senior-honors-thesis/) asked how timely information changes the economic regime a model identifies. Here I asked whether an investor would have benefited from acting on that information.
+I tested two ways to use a hidden Markov model (HMM) in a portfolio. The first adjusted the weights of five investments. The second moved everything between stocks and bonds. **The fixed portfolios finished ahead in both tests.** Each comparison below uses the same dates and costs within its own study.
 
-**The HMM portfolio beat a conventional 60/40, but a fixed mix of the same investments did slightly better.** Starting with $10,000, the fixed mix finished $20.39 ahead of the HMM portfolio. It also had a slightly smaller drawdown.
+## 1. Dividend, value and momentum
 
-## What changed between portfolios?
+**January 2020 to October 2026 · 82 monthly decisions · Four-state macroeconomic HMM**
 
-| Portfolio | Annualized return | Max drawdown at daily closes | Ending value |
+I split 60% of the portfolio equally among three U.S. stock strategies and held the rest in bonds and gold. Each stock strategy continued to select its own stocks. The fixed portfolio restored the same weights each month. The HMM could change both the asset mix and momentum's share of equities.
+
+| Monthly allocation | Annualized return | Max drawdown | Final value of $10,000 |
 | --- | ---: | ---: | ---: |
 | 60% U.S. stocks (VTI), 40% bonds (BND) | 8.94% | −22.31% | $17,948.74 |
 | 60% VTI, 35% BND, 5% gold (GLD) | 9.69% | −22.39% | $18,819.07 |
-| Fixed styles · 20% each dividend, value and momentum, 35% BND, 5% GLD | **10.63%** | **−21.87%** | **$19,949.39** |
-| HMM · same five investments with monthly weight changes | 10.62% | −21.94% | $19,929.00 |
+| **Fixed styles** · 20% each dividend, value and momentum, 35% BND, 5% GLD | **10.63%** | **−21.87%** | **$19,949.39** |
+| HMM adjustments to the same five investments | 10.62% | −21.94% | $19,929.00 |
 
-Moving five percentage points from bonds to gold added 75.75 basis points of annualized return in this sample. Replacing broad equities with the three equity strategies added another 94.03. **Changing the weights with the HMM subtracted 1.66 basis points** relative to the fixed mix. These are successive differences calculated before rounding. Only the last comparison holds the investments constant and tests the value of timing.
+The fixed style mix gained **$20.39 more** per $10,000 than the HMM. The HMM trailed by 1.66 basis points a year using unrounded returns. Its stock target stayed close to 60%, ranging from 59.34% to 60.12%. The investment mix explains the gain over 60/40 in this test.
 
-![Growth of four simulated portfolios and the dollar difference between HMM and fixed styles. Their paths nearly overlap, ending $20.39 apart.](comparison.png)
+```python
+from allocations import style_weights, period
 
-## How I tested the signal
+# Dividend, value, momentum, bonds, gold
+fixed = style_weights(equity=0.60, gold=0.05, momentum_share=1/3)
 
-I fitted a four-state hidden Markov model (HMM) to five principal components of nowcast-enhanced macroeconomic data from **May 2014 through December 2019**. I froze the preprocessing and model parameters. At each month-end I used filtered state probabilities and the transition matrix to forecast the next month. The allocation rule used all four probabilities to adjust the stock, bond and gold mix and the momentum share within equities.
+# Illustrative month with invented starting values and net returns
+positions = (21, 19, 20, 35, 5)
+returns = (0.02, -0.01, 0.03, 0.005, 0.00)
+ending = period(positions, fixed, returns, fee=0.0005)
+print(round(sum(ending), 2))  # 100.97
+```
 
-The 82 holdings ran from **January 2020 through October 2026**. Each began at the first trading close following the signal and ended at the next month's first close. The simulation charged 5 basis points per dollar bought or sold at rebalancing. The stock strategies already included 10 basis points per trade side.
+![Growth of four portfolios and the wealth difference between the macro HMM and fixed styles. The two style portfolios finish $20.39 apart.](comparison.png)
 
-## What the result supports
+[Monthly net returns](monthly.csv) · [Results](summary.csv) · [60/40 calculation](benchmark.py) · [Evaluation code](evaluate.py)
 
-Equity targets stayed between 59.34% and 60.12%. The test therefore says little about strategies that make larger changes. The sample is short, some earlier macro observations incorporate revisions, and the 95% interval for the annualized mean return difference versus fixed styles spans −8.15 to +4.36 basis points. This was a historical simulation. The [combined HSMM/HMM model](../../docs/RESEARCH_AGENDA.md) remains a proposal.
+## 2. All stocks or all bonds?
 
-**My contribution.** I extended my thesis model to portfolio allocation, compared it with fixed policies and evaluated whether timing added value after costs. I used AI assistance for implementation, verification, figures and documentation.
+**January 2013 to October 2026 · 166 monthly decisions · Two-state market-price HMM**
 
-[Methods and reproduction](METHODS.md) · [Monthly net returns](monthly.csv) · [Results](summary.csv) · [Portfolio home](../../README.md)
+This separate model used SPY returns and volatility. It chose 100% stocks in 122 months and 100% Treasuries in 44 months. I tested intermediate Treasuries (IEF) and long Treasuries (TLT) separately. Each fixed 60/40 used the same two ETFs as its switching counterpart.
+
+| ETF pair | Monthly policy | Annualized return | Max drawdown |
+| --- | --- | ---: | ---: |
+| SPY / IEF | Fixed 60/40 | **9.32%** | −21.21% |
+| SPY / IEF | Full HMM switch | 7.89% | −21.33% |
+| SPY / TLT | Fixed 60/40 | **9.03%** | −27.56% |
+| SPY / TLT | Full HMM switch | 6.56% | −37.95% |
+
+Switching lowered returns with both bond funds. With long Treasuries it also deepened the largest loss by 10.39 percentage points. Fixed portfolios matching the model's average equity target of 73.49% earned 11.12% with IEF and 10.95% with TLT. Those weights were known only in hindsight.
+
+```python
+from allocations import stock_bond, switch
+
+fixed = stock_bond(0.60)      # 60% stocks, 40% bonds
+stocks = switch(True)         # 100% stocks in a favorable state
+bonds = switch(False)         # 100% bonds in a stressed state
+```
+
+The original study included the switches and average-weight controls. I added the two 60/40 comparisons for this release using the same opening prices, distributions and trading costs. The first study uses different funds, dates and execution assumptions.
+
+[Annual net returns](market_years.csv) · [Results](market_summary.csv) · [Evaluation code](market.py)
+
+## My contribution and limitations
+
+I extended my [honors thesis](../senior-honors-thesis/) to test macroeconomic forecasts in portfolio allocation and compared the separate market model with fixed policies. I used AI assistance for implementation, checks, figures and documentation.
+
+The simulations use modeled costs. Some macroeconomic observations were revised, and the market model's training included the 2008 crisis. The [combined HSMM/HMM architecture](../../docs/RESEARCH_AGENDA.md) remains a proposal.
+
+The [public examples](allocations.py) show how to allocate capital and account for trades. They accept supplied decisions. Stock selection, fitted parameters, signals, individual holdings and restricted data stay private.
+
+[Run the checks](METHODS.md#run-the-public-checks) · [Portfolio home](../../README.md)
