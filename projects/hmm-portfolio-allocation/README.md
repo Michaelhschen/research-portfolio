@@ -2,7 +2,7 @@
 
 **Michael H. Chen** · U.S. historical simulations · [Methods and data](METHODS.md) · [Python examples](allocations.py)
 
-I tested two ways to use a hidden Markov model (HMM) in a portfolio. The first adjusted the weights of five investments. The second moved everything between stocks and bonds. **The fixed portfolios finished ahead in both tests.** Each comparison below uses the same dates and costs within its own study.
+I tested whether a hidden Markov model (HMM) could improve a dividend, value and momentum portfolio or decide when to switch between stocks and bonds. **The fixed portfolios finished ahead in both tests below.** I also ran [two full-information experiments](full-information/) to see whether access to revised macroeconomic data would change the conclusion.
 
 ## 1. Dividend, value and momentum
 
@@ -63,11 +63,26 @@ The original study included the switches and average-weight controls. I added th
 
 [Annual net returns](market_years.csv) · [Results](market_summary.csv) · [Evaluation code](market.py)
 
+## 3. Would full information have helped?
+
+I gave the macro HMM revised economic data for the months they describe, including information published later. I compared the resulting strategy with two monthly alternatives. The first restored the original weights. The second restored the HMM’s average target weights, which were only known afterward.
+
+| Historical simulation | Original fixed mix | HMM | Fixed at HMM average | HMM minus average per year |
+| --- | ---: | ---: | ---: | ---: |
+| VTI, BND and GLD · Jan 2020–Sep 2025 | 10.10% | 10.32% | 10.39% | −7.72 bp |
+| Dividend, value, momentum, BND and GLD · Jun 2014–Oct 2025 | 8.18% | 8.35% | 8.23% | +11.71 bp |
+
+All returns are annualized after modeled costs. The first study refit the model each December. Its largest drawdown was 27.51%, compared with 22.79% at constant average weights. The second fitted the model on the entire sample. Changing the overall asset mix accounted for nearly all its gain over the original fixed mix. Changing momentum’s share alone made almost no difference.
+
+Both studies use hindsight. The style result covers a different period from the 82-month test above. In that test, I froze the model in December 2019 and fixed styles finished slightly ahead.
+
+[Read both experiments and see the chart](full-information/) · [Results](full-information/summary.csv) · [Python checks](full-information/evaluate.py)
+
 ## My contribution and limitations
 
 I extended my [honors thesis](../senior-honors-thesis/) to test macroeconomic forecasts in portfolio allocation and compared the separate market model with fixed policies. I used AI assistance for implementation, checks, figures and documentation.
 
-The simulations use modeled costs. Some macroeconomic observations were revised, and the market model's training included the 2008 crisis. The [combined HSMM/HMM architecture](../../docs/RESEARCH_AGENDA.md) remains a proposal.
+The simulations use modeled costs. Some macroeconomic observations were revised, and the market model's training included the 2008 crisis. The [proposed HSMM/HMM study](../../docs/RESEARCH_AGENDA.md) would test whether regime duration helps set risk limits and whether daily market signals improve timing. The combined model remains untested.
 
 The [public examples](allocations.py) show how to allocate capital and account for trades. They accept supplied decisions. Stock selection, fitted parameters, signals, individual holdings and restricted data stay private.
 

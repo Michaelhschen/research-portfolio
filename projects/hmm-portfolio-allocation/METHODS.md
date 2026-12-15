@@ -55,6 +55,12 @@ This is the separate December 2026 U.S. market-price pilot. I reconstructed the 
 - **Controls.** Each pair has a monthly 60/40 control and a hindsight control with 122/166 in stocks and 44/166 in bonds. The latter isolates average target exposure but requires knowing the future state count. The model forecasts a volatility state, which need not predict the sign of the next return.
 - **Measurement.** Compound the net returns in [market_years.csv](market_years.csv), including January–October only in 2026. Annualize using inclusive elapsed calendar days divided by 365.2425. The [summary](market_summary.csv) reports maximum drawdowns from daily closes including initial capital. The aggregated file cannot reconstruct intrayear peaks or troughs.
 
+## Full-information experiments
+
+The [two revised-data simulations](full-information/) use the earlier thesis framework. They differ from the frozen macro model in Study 1 and the price model in Study 2. The three-fund study refits annually. The five-investment study estimates its HMM on the full sample. Both use filtered probabilities and neither reconstructs the real-time information set.
+
+I reran the annual fits and checked the forecasts against the archive. I reconstructed the three-fund results from daily adjusted prices and the dated forecasts. I also checked the full-sample filter against the stored probabilities, replayed the style portfolios and verified the fixed and combined policies with [independent accounting code](allocations.py). For the new constant-weight control, I averaged each individual target weight over all 137 dates, then applied the same costs and daily prices. This preserves the average amount in each investment without matching the timing or risk of the changing portfolio.
+
 ## Run the public checks
 
 From this directory with Python 3.10 or newer and NumPy installed, run the following commands. The plotting option also requires Matplotlib.
@@ -64,11 +70,14 @@ python allocations.py
 python market.py
 python evaluate.py
 python evaluate.py --plot
+python full-information/evaluate.py
 python -m unittest
 ```
 
 `allocations.py` runs two invented examples. For the market test, [market.py](market.py) checks annualized returns and terminal values for all six portfolios. The [additional tests](test_allocations.py) cover the fixed weights, a complete switch with two trading charges, drift and the historical market scorecard.
 
-For the macro test, [monthly returns](monthly.csv) are net decimal returns indexed by entry and exit dates. The columns `balanced`, `broad_gold`, `fixed` and `hmm` follow the table order on the [project page](README.md). [evaluate.py](evaluate.py) checks terminal values and CAGRs against [summary.csv](summary.csv), computes paired differences and the block interval, and optionally calls [figures.py](figures.py) to regenerate [both chart panels](comparison.png). The daily drawdowns are archived results and cannot be recovered from monthly returns.
+For the [full-information checks](full-information/evaluate.py), only the Python standard library is required. The optional `--plot` flag regenerates the [relative wealth chart](full-information/relative-wealth.png) with Matplotlib.
+
+For the frozen macro test, [monthly returns](monthly.csv) are net decimal returns indexed by entry and exit dates. The columns `balanced`, `broad_gold`, `fixed` and `hmm` follow the table order on the [project page](README.md). [evaluate.py](evaluate.py) checks terminal values and CAGRs against [summary.csv](summary.csv), computes paired differences and the block interval, and optionally calls [figures.py](figures.py) to regenerate [both chart panels](comparison.png). The daily drawdowns are archived results and cannot be recovered from monthly returns.
 
 To check the 60/40 independently, run `python benchmark.py adjusted.csv`. Supply your own complete common-session file with columns `date,VTI,BND`, ISO dates and positive distribution-adjusted closes from December 2019 through 2 November 2026. [benchmark.py](benchmark.py) reports the largest absolute monthly discrepancy and the daily drawdown. Data revisions can change the comparison. The [unit tests](test_analysis.py) use invented prices for the fee and drift checks.
