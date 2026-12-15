@@ -1,12 +1,13 @@
 # Michael H. Chen — Research Portfolio
 
-My research asks how information changes economic inference and when better inference improves decisions. These selected projects cover macroeconomic regime detection, GDP forecast evaluation, comparative aviation innovation, exploratory labor economics, and economic policy.
+My research asks how information changes economic inference and when better inference improves decisions. These selected projects cover macroeconomic regime detection, portfolio allocation, GDP forecast evaluation, comparative aviation innovation, exploratory labor economics, and economic policy.
 
 ## Selected research and policy work
 
 | Project | Research question or objective | Materials |
 | --- | --- | --- |
 | **Macroeconomic regime detection** | Can GDP and inflation nowcasts help identify the current state of the U.S. economy? | [Revised thesis presentation (PDF, 14 slides)](projects/senior-honors-thesis/presentation/Michael_Chen_Thesis_Presentation.pdf) · [Thesis and code](projects/senior-honors-thesis/) · [What changed since April](docs/RESULTS_AND_VERSIONS.md#presentation-revisions) |
+| **HMM portfolio allocation** | Did monthly regime forecasts improve returns over a fixed mix of the same investments? | [Backtest, figures and evaluation code](projects/hmm-portfolio-allocation/). The fixed mix finished slightly ahead over 82 months. |
 | **U.S. GDP nowcast evaluation** | How does a research nowcast compare with GDPNow at matched historical forecast dates? | [Evaluation, results, and scoring example](projects/gdp-nowcast-evaluation/). Historical comparison; the public scoring example uses synthetic data. |
 | **Cargo-drone innovation in China and the U.S./Europe** | How do certification, financing, and technological choices shape commercialization? | [Course dissertation, dated corrections, and sources](projects/low-altitude-economy/). Qualitative comparative study. |
 | **Fiscal Challenge** | How can a policy package balance fiscal prudence, GDP growth, and voter support? | [Selected team presentation](projects/fiscal-challenge/). Historical 2026 policy proposals and assumptions. |
@@ -25,6 +26,10 @@ The April talk highlighted an 82.9% reduction in disagreement using probabilitie
 ![Reduction in disagreement with the revised-data model by comparison design](assets/thesis-comparison.png)
 
 [Thesis methods and limitations](projects/senior-honors-thesis/) · [Source table](projects/senior-honors-thesis/Code%20Revisions/V2.1/results/archived/summary.csv) · [Result definitions](docs/RESULTS_AND_VERSIONS.md#thesis-result-definitions)
+
+### From regime forecasts to portfolio allocation
+
+In a [U.S. portfolio experiment](projects/hmm-portfolio-allocation/), the HMM strategy earned 10.62% annualized after modeled trading costs, compared with 8.94% for a monthly 60/40. A fixed allocation to the same dividend, value, momentum, bond and gold investments earned **10.63%**. The choice of investments accounted for the advantage over 60/40. Over the 82 holding months from January 2020 through October 2026, the HMM trailed the fixed mix by 1.66 basis points a year using unrounded returns.
 
 ### GDP forecast evaluation
 
@@ -47,7 +52,7 @@ The [cargo-drone paper](projects/low-altitude-economy/) examines middle-mile avi
 
 Each project README states its evidence status, the materials available, and the boundaries of reproduction. Use the linked paper or summary for an overview, then its project folder for methods and supporting material. Each project keeps its own input, dependency, and reproduction requirements. Run its commands from that project folder, not from the portfolio root. AI-assisted contributions to code, analysis, or documentation are described in the individual projects where applicable.
 
-The [version and results record](docs/RESULTS_AND_VERSIONS.md) distinguishes completed academic work, retrospective diagnostics, exploratory pilots, and synthetic examples. [Portfolio and strategy extensions](docs/RESEARCH_AGENDA.md) are a separate proposed research agenda. A reported backtest is not a live investment record.
+The [version and results record](docs/RESULTS_AND_VERSIONS.md) distinguishes completed academic work, retrospective diagnostics, exploratory pilots, and synthetic examples. The [combined HSMM/HMM architecture](docs/RESEARCH_AGENDA.md) remains a proposal separate from the completed allocation experiment. A reported backtest is not a live investment record.
 
 The public collection excludes the private nowcasting engine and private strategy implementation. [Figure sources and regeneration](scripts/README.md) · [Release checks](SECURITY.md) · [Consolidation record](MIGRATION.md).
 

@@ -72,6 +72,12 @@ The thesis uses public GDP and inflation nowcasts as inputs to a regime classifi
 | Public reproduction | The example reproduces scoring arithmetic on synthetic observations. It does not reproduce the historical forecasting engine. |
 | Evidence boundary | Model development overlapped the sample; relative performance varies by horizon and period; the reported block-bootstrap interval includes no difference. |
 
+## U.S. HMM portfolio allocation
+
+The [completed allocation experiment](../projects/hmm-portfolio-allocation/) was checked on **15 December 2026** against the archived run and a refit using the same May 2014–December 2019 training window. It measures investment outcomes under a frozen macro model, separately from the thesis's probability comparisons and the [proposed two-model architecture](RESEARCH_AGENDA.md).
+
+The [results table](../projects/hmm-portfolio-allocation/summary.csv) covers 82 first-close-to-first-close intervals from 2 January 2020 to 2 November 2026. Net annualized returns were 8.94% for monthly 60/40, 9.69% for the original broad 60/35/5 control, 10.63% for fixed styles and 10.62% for both HMM tilts. The HMM minus fixed difference was −1.66 basis points using unrounded CAGRs. [Methods](../projects/hmm-portfolio-allocation/METHODS.md) describe the signal dates, cost model, historical data limitations and public reproduction boundary.
+
 ## Other projects
 
 - [Cargo-drone study](../projects/low-altitude-economy/): recovered course manuscript and a separately dated factual correction. Qualitative comparative interpretation; technical approval, planned specifications, company statements, and realized commercial outcomes are distinguished.
