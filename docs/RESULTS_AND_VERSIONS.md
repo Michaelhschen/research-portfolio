@@ -82,6 +82,12 @@ The [results table](../projects/hmm-portfolio-allocation/summary.csv) covers 82 
 
 The [second study](../projects/hmm-portfolio-allocation/) used a two-state market-price model from January 2013 through October 2026. The archived full switches earned 7.89% with SPY/IEF and 6.56% with SPY/TLT. On 15 December 2026, the matched monthly 60/40 controls were added and checked against the same trade calendar and costs. They earned 9.32% and 9.03%, respectively. [Six-policy results](../projects/hmm-portfolio-allocation/market_summary.csv) include the original hindsight exposure controls. The separate [macro stock and bond check](../projects/hmm-portfolio-allocation/METHODS.md#other-checks-on-the-macro-model) uses a different model and calendar.
 
+## South Dakota pension case
+
+The [South Dakota Retirement System project](../projects/south-dakota-pension/) is a Tufts investment management case dated **27 October 2025**. The [two-page memo](../projects/south-dakota-pension/paper/SDRS_Portfolio_Reallocation_Brief_Michael_Chen.pdf) carries the **15 December 2026** revision date. It clarifies the limits of the currency comparison, the difference between listed and direct private equity, and the liquidity and reinvestment risks of short-term Treasuries.
+
+The [case table](../projects/south-dakota-pension/portfolios.csv) reports four sets of expected returns and volatilities. The proposed allocation's 10.01% expected return and 8.19% volatility compare with 7.67% and 10.18% for the case baseline. These estimates use the assignment's assumptions. They are separate from the historical HMM simulations and the retirement system's actual performance. The [project page](../projects/south-dakota-pension/README.md) adds a chart and a yield sensitivity calculation. At a constant $4.5 billion balance, a decline from 4% to 3% reduces annual income by $45 million.
+
 ## Other projects
 
 - [Cargo-drone study](../projects/low-altitude-economy/): recovered course manuscript and a separately dated factual correction. Qualitative comparative interpretation; technical approval, planned specifications, company statements, and realized commercial outcomes are distinguished.

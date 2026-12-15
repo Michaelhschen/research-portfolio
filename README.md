@@ -1,14 +1,15 @@
 # Michael H. Chen — Research Portfolio
 
-My research asks how information changes economic inference and when better inference improves decisions. These selected projects cover macroeconomic regime detection, portfolio allocation, GDP forecast evaluation, comparative aviation innovation, exploratory labor economics, and economic policy.
+My research asks how information changes economic inference and when better inference improves decisions. These selected projects cover macroeconomic regime detection, GDP forecast evaluation, portfolio allocation for investors and pension funds, comparative aviation innovation, exploratory labor economics, and economic policy.
 
 ## Selected research and policy work
 
 | Project | Research question or objective | Materials |
 | --- | --- | --- |
 | **Macroeconomic regime detection** | Can GDP and inflation nowcasts help identify the current state of the U.S. economy? | [Revised thesis presentation (PDF, 14 slides)](projects/senior-honors-thesis/presentation/Michael_Chen_Thesis_Presentation.pdf) · [Thesis and code](projects/senior-honors-thesis/) · [What changed since April](docs/RESULTS_AND_VERSIONS.md#presentation-revisions) |
-| **HMM portfolio allocation** | Did forecasts improve a dividend, value and momentum mix or a stock/bond portfolio? | [Two experiments, results and Python examples](projects/hmm-portfolio-allocation/). Both full switches trailed monthly 60/40. |
 | **U.S. GDP nowcast evaluation** | How does a research nowcast compare with GDPNow at matched historical forecast dates? | [Evaluation, results, and scoring example](projects/gdp-nowcast-evaluation/). Historical comparison; the public scoring example uses synthetic data. |
+| **HMM portfolio allocation** | Did forecasts improve a dividend, value and momentum mix or a stock/bond portfolio? | [Two experiments, results and Python examples](projects/hmm-portfolio-allocation/). Both full switches trailed monthly 60/40. |
+| **South Dakota pension allocation** | How should a public pension balance long-term growth and near-term benefit payments? | [Academic case study](projects/south-dakota-pension/) · [Investment memo (PDF, 2 pages)](projects/south-dakota-pension/paper/SDRS_Portfolio_Reallocation_Brief_Michael_Chen.pdf) |
 | **Cargo-drone innovation in China and the U.S./Europe** | How do certification, financing, and technological choices shape commercialization? | [Course dissertation, dated corrections, and sources](projects/low-altitude-economy/). Qualitative comparative study. |
 | **Fiscal Challenge** | How can a policy package balance fiscal prudence, GDP growth, and voter support? | [Selected team presentation](projects/fiscal-challenge/). Historical 2026 policy proposals and assumptions. |
 | **AI exposure and sectoral Beveridge curves** | Did industries with greater language-model exposure experience a different vacancy–unemployment relationship after ChatGPT's release? | [Exploratory analysis and replication materials](projects/ai-labor-frictions/). Completed pilot; estimates are sensitive to specification and causal interpretation remains unresolved. |
@@ -26,6 +27,16 @@ The April talk highlighted an 82.9% reduction in disagreement using probabilitie
 ![Reduction in disagreement with the revised-data model by comparison design](assets/thesis-comparison.png)
 
 [Thesis methods and limitations](projects/senior-honors-thesis/) · [Source table](projects/senior-honors-thesis/Code%20Revisions/V2.1/results/archived/summary.csv) · [Result definitions](docs/RESULTS_AND_VERSIONS.md#thesis-result-definitions)
+
+### GDP forecast evaluation
+
+The evaluation compares forecasts on matched issue dates and reports the target vintage, horizon, and uncertainty.
+
+![Mean absolute GDP forecast error at three matched historical forecast horizons](assets/gdp-forecast-errors.png)
+
+The historical sample covers 29 quarters and 87 checkpoints. Both forecasts are scored against the BEA's third estimate; GDPNow targets the advance estimate. The apparent historical advantage varies across periods and is not established as a general forecasting advantage. The public scoring example demonstrates evaluation arithmetic with invented data and does not reproduce or release the underlying forecasting engine. [Historical table and qualifications](projects/gdp-nowcast-evaluation/).
+
+## Investment research and portfolio management
 
 ### From regime forecasts to portfolio allocation
 
@@ -50,13 +61,11 @@ Run these examples from the [allocation project](projects/hmm-portfolio-allocati
 
 </details>
 
-### GDP forecast evaluation
+### South Dakota Retirement System
 
-The evaluation compares forecasts on matched issue dates and reports the target vintage, horizon, and uncertainty.
+In a Tufts case study, I compared four ways to invest a **$15 billion public pension portfolio**. I proposed holding 30% in short-term Treasuries to help fund benefit payments. That liquidity comes with reinvestment risk. If yields fell from 4% to 3%, annual income on the same balance would fall by **$45 million**.
 
-![Mean absolute GDP forecast error at three matched historical forecast horizons](assets/gdp-forecast-errors.png)
-
-The historical sample covers 29 quarters and 87 checkpoints. Both forecasts are scored against the BEA's third estimate; GDPNow targets the advance estimate. The apparent historical advantage varies across periods and is not established as a general forecasting advantage. The public scoring example demonstrates evaluation arithmetic with invented data and does not reproduce or release the underlying forecasting engine. [Historical table and qualifications](projects/gdp-nowcast-evaluation/).
+**[Read the two-page investment memo](projects/south-dakota-pension/paper/SDRS_Portfolio_Reallocation_Brief_Michael_Chen.pdf)** · [Compare the four portfolios](projects/south-dakota-pension/README.md#four-portfolios) · [See the proposed weights](projects/south-dakota-pension/README.md#proposed-allocation)
 
 ## Institutions and innovation
 
